@@ -1,0 +1,9 @@
+{
+  "ticker": "AMZN",
+  "rmse": 8.3947,
+  "mae": 6.5024,
+  "r2": 0.9408,
+  "training_samples": 2954,
+  "validation_samples": 754,
+  "epochs_completed": 10
+}

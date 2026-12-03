@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | StockPulse</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">Stock<span>Pulse</span></a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+    </nav>
+
+</header>
+
+
+<main class="dashboard-container">
+
+    <div class="dashboard-heading">
+
+        <div>
+            <span class="tag">AI STOCK ANALYTICS</span>
+            <h1>Market Dashboard</h1>
+            <p>Explore historical prices and LSTM forecasts.</p>
+        </div>
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="tickerInput"
+                list="tickerOptions"
+                placeholder="Enter ticker e.g. AAPL"
+                value="AAPL"
+            >
+
+            <datalist id="tickerOptions"></datalist>
+
+            <button id="searchButton">
+                Search
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div id="statusMessage" class="status-message" role="status" aria-live="polite">
+        Connecting to backend...
+    </div>
+
+
+    <section class="metric-grid">
+
+        <div class="metric-card">
+            <span>Latest Close</span>
+            <h2 id="currentPrice">--</h2>
+            <p>USD · as of <span id="priceDate">--</span></p>
+        </div>
+
+        <div class="metric-card">
+            <span>RSI (14)</span>
+            <h2 id="rsiValue">--</h2>
+            <p>Relative Strength Index</p>
+        </div>
+
+        <div class="metric-card">
+            <span>Annual Volatility</span>
+            <h2 id="volatility">--</h2>
+            <p>Annualized</p>
+        </div>
+
+        <div class="metric-card">
+            <span>Sharpe Ratio</span>
+            <h2 id="sharpe">--</h2>
+            <p>Risk-adjusted return</p>
+        </div>
+
+    </section>
+
+
+    <section class="chart-card">
+
+        <div class="chart-heading">
+
+            <div>
+                <h2 id="stockTitle">Stock Performance</h2>
+                <p>Historical prices and moving averages</p>
+            </div>
+
+            <label class="chart-control">
+                History
+                <select id="historyRange" class="control-select">
+                    <option value="all">All available</option>
+                    <option value="36">3 years</option>
+                    <option value="12">1 year</option>
+                    <option value="6">6 months</option>
+                    <option value="1">1 month</option>
+                </select>
+            </label>
+
+        </div>
+
+        <div id="historicalChart" class="chart-area"></div>
+
+    </section>
+
+
+    <section class="chart-card">
+
+        <h2>Technical Indicators</h2>
+
+        <div id="rsiChart" class="chart-area"></div>
+
+        <div id="macdChart" class="chart-area"></div>
+
+    </section>
+
+
+    <section class="chart-card">
+
+        <div class="chart-heading">
+
+            <div>
+                <h2>AI Price Forecast</h2>
+                <p id="forecastPeriodLabel">Next 30 business days (estimated)</p>
+            </div>
+
+            <div class="forecast-controls">
+                <label class="chart-control">
+                    Horizon
+                    <select id="forecastDays" class="control-select">
+                        <option value="5">5 days</option>
+                        <option value="10">10 days</option>
+                        <option value="20">20 days</option>
+                        <option value="30" selected>30 days</option>
+                        <option value="60">60 days</option>
+                    </select>
+                </label>
+                <button id="forecastButton" type="button">Generate Forecast</button>
+            </div>
+
+        </div>
+
+        <div id="forecastChart" class="chart-area"></div>
+
+        <div id="forecastMetrics" class="forecast-metrics"></div>
+
+    </section>
+
+
+    <section class="metric-grid">
+
+        <div class="metric-card">
+            <span>Maximum Drawdown</span>
+            <h2 id="drawdown">--</h2>
+        </div>
+
+        <div class="metric-card">
+            <span>Model RMSE</span>
+            <h2 id="rmse">--</h2>
+        </div>
+
+        <div class="metric-card">
+            <span>Model MAE</span>
+            <h2 id="mae">--</h2>
+        </div>
+
+        <div class="metric-card">
+            <span>Model R²</span>
+            <h2 id="r2">--</h2>
+        </div>
+
+    </section>
+
+    <p class="disclaimer">
+        Historical data and model estimates are for educational
+        purposes only. Forecasts are not investment recommendations.
+    </p>
+
+</main>
+
+
+<footer>
+    <p>© 2026 StockPulse</p>
+</footer>
+
+
+<script src="js/charts.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
